@@ -97,7 +97,7 @@ export default async function ProjectPage({ params }: Props) {
           <span className="flex items-center gap-3 font-mono text-xs tracking-widest uppercase"><ArrowLeft size={16} aria-hidden="true" className="transition-[translate] duration-300 motion-safe:group-hover:-translate-x-1" />Previous project</span>
           <span className="mt-8 text-2xl leading-tight font-semibold tracking-[-0.035em] sm:text-3xl">{titleOf(previous)}</span>
         </a>
-        <a href={`/projects/${projects[next].id}`} className="group flex min-h-52 flex-col items-end justify-between px-5 py-9 text-right text-white max-md:bg-cream max-md:text-ink transition-colors duration-300 hover:bg-cream hover:text-ink sm:px-8 lg:px-14">
+        <a href={`/projects/${projects[next].id}`} className="group flex min-h-52 flex-col items-end justify-between px-5 py-9 text-right text-white max-md:bg-leaf max-md:text-ink transition-colors duration-300 hover:bg-cream hover:text-ink sm:px-8 lg:px-14">
           <span className="flex items-center gap-3 font-mono text-xs tracking-widest uppercase">Next project<ArrowRight size={16} aria-hidden="true" className="transition-[translate] duration-300 motion-safe:group-hover:translate-x-1" /></span>
           <span className="mt-8 text-2xl leading-tight font-semibold tracking-[-0.035em] sm:text-3xl">{titleOf(next)}</span>
         </a>

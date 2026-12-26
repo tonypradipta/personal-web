@@ -20,7 +20,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           ? <img src={project.image} alt={`Screenshot of ${title}`} loading="lazy" className="h-full w-full object-cover transition-[scale] duration-700 ease-out motion-safe:group-hover:scale-[1.035]" />
           : <Placeholder label="Screenshot coming soon" number={index + 1} />}
         {project.category && <span className="absolute top-5 right-5 rounded-full bg-ink/85 px-3 py-2 font-mono text-xs leading-none text-white uppercase">{project.category}</span>}
-        <span aria-hidden="true" className="absolute right-5 bottom-5 flex h-11 w-11 items-center justify-center rounded-full bg-cream text-ink transition-[translate,background-color] duration-300 group-hover:bg-leaf motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">
+        <span aria-hidden="true" className="absolute right-5 bottom-5 flex h-11 w-11 items-center justify-center rounded-full bg-cream text-ink transition-[translate,background-color] duration-300 group-hover:bg-leaf max-lg:bg-leaf motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1">
           <ArrowUpRight size={20} />
         </span>
       </div>
