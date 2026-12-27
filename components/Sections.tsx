@@ -6,6 +6,7 @@ import { useLenis } from 'lenis/react'
 import { ArrowUpRight, Mail, Send } from 'lucide-react'
 import { experience, profile, projects } from '@/data/portfolio'
 import type { ExperienceItem, Project } from '@/types'
+import { FloatingCode } from './FloatingCode'
 import { LocalTime } from './LocalTime'
 import { Reveal } from './motion'
 import { ProjectGallery } from './ProjectGallery'
@@ -101,6 +102,7 @@ export function About() {
     <section ref={panel} className={`${stickyPanel} flex min-h-svh flex-col justify-center bg-moss py-24`}>
       {/* Curved top edge that swells over the hero while scrolling */}
       <motion.div aria-hidden="true" style={{ scaleY: reduced ? 1 : curve }} className="pointer-events-none absolute inset-x-[-15%] -top-[124px] will-change-transform h-[180px] rounded-[50%] border-t border-leaf/25 bg-moss" />
+      <FloatingCode />
       <h2 className="sr-only">About</h2>
       <motion.p initial="hidden" animate={state} variants={{ shown: { transition: { staggerChildren: reduced ? 0 : wordStagger } } }} className="relative mx-auto max-w-5xl px-5 text-center text-balance text-[clamp(1.75rem,4.4vw,3.75rem)] leading-[1.2] font-geist font-normal tracking-[-0.04em] sm:px-8">
         {statement.map((word, i) => (
@@ -426,9 +428,11 @@ export function Projects() {
 
 const mailIcon = 'absolute inset-0 m-auto h-5 w-5 transition-[translate] duration-500 ease-[cubic-bezier(.22,1,.36,1)] sm:h-6 sm:w-6'
 
+// lvh plus the corner radius: at the end of the page the panel covers the whole screen, also when a phone hides its address bar.
 export function Contact() {
   return (
-    <section id="contact" className="relative z-20 flex min-h-svh flex-col items-center justify-between gap-16 overflow-hidden rounded-t-[2rem] border-t border-leaf/30 bg-moss px-5 pt-20 pb-10 text-center sm:px-8 lg:rounded-t-[2.5rem]">
+    <section id="contact" className="relative z-20 flex min-h-[calc(100lvh+2.5rem)] flex-col items-center justify-between gap-16 overflow-hidden rounded-t-[2rem] border-t border-leaf/30 bg-moss px-5 pt-20 pb-10 text-center sm:px-8 lg:rounded-t-[2.5rem]">
+      <FloatingCode />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[12%] text-[21vw] leading-none font-bold tracking-[-0.075em] text-leaf/10 uppercase select-none">Contact</div>
       <div className="relative space-y-3 font-mono text-xs tracking-widest text-mist uppercase">
         <p>Get in touch</p>

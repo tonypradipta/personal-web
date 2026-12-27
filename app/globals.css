@@ -48,6 +48,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .marquee-track:hover { animation-play-state: paused; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+.float-code { position: absolute; top: 100%; opacity: 0; white-space: nowrap; animation: float-code linear infinite; }
+@keyframes float-code { 15%, 75% { opacity: .28; } to { opacity: 0; transform: translateY(calc(-100cqh - 100%)) rotate(25deg); } }
+@media (prefers-reduced-motion: reduce) { .float-code { animation: none; } }
 @media (min-width: 1024px) { .section-shell { padding-left: 2.5rem; padding-right: 2.5rem; } }
 /* Menu: two colour sheets slide in from the right, then the panel, then the links rise one by one. */
 .menu-panel { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: none; color: white; transition: overlay .5s allow-discrete, display .5s allow-discrete; }
