@@ -1,7 +1,8 @@
 'use client'
 
-import { useRef, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
+import { useMotionValueEvent, useScroll } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { profile } from '@/data/portfolio'
 
@@ -73,6 +74,10 @@ export function Navbar() {
   const pathname = usePathname()
   const menu = useRef<HTMLDialogElement>(null)
   const close = () => menu.current?.close()
+  // The Menu button leaves on the way down and returns on the way up. It always shows near the top of the page.
+  const [hidden, setHidden] = useState(false)
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, 'change', (y) => setHidden(y > 80 && y > (scrollY.getPrevious() ?? y)))
   const extras = [{ label: 'Resume', href: '/resume' }, ...profile.socials.filter((social) => social.href)]
 
   if (pathname.startsWith('/projects')) return <TopBar label="Projects" href="/projects" current={pathname === '/projects' ? 'page' : 'true'} />
@@ -82,7 +87,7 @@ export function Navbar() {
     <header>
       <div className="absolute top-6 left-5 z-40 sm:left-8 lg:top-10 lg:left-14"><Logo /></div>
 
-      <button type="button" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current?.showModal()} className={`${pill} fixed top-6 right-5 z-50 sm:right-8 lg:top-[42px] lg:right-14`}>
+      <button type="button" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current?.showModal()} className={`${pill} fixed top-6 right-5 z-50 transition-[translate,scale,color] duration-300 focus-visible:translate-y-0 motion-reduce:transition-none sm:right-8 lg:top-[42px] lg:right-14 ${hidden ? '-translate-y-24' : ''}`}>
         <PillContent />
       </button>
 

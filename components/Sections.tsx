@@ -216,7 +216,8 @@ function ExperienceCard({ item, index, progress, pinLength, pinned, reduced }: E
 }
 
 export function Experience() {
-  const section = useRef<HTMLElement>(null)
+  const section = useStickyPanel()
+  const start = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const [pinned, setPinned] = useState(false)
   const [current, setCurrent] = useState(0)
@@ -269,7 +270,7 @@ export function Experience() {
     lenis?.start()
   }, [lenis])
 
-  const { scrollYProgress: entering } = useScroll({ target: section, offset: ['start end', 'start start'] })
+  const { scrollYProgress: entering } = useScroll({ target: start, offset: ['start end', 'start start'] })
   const wordScale = useTransform(entering, [0, 1], [0.78, 1])
 
   // The swipe row, used wherever the section is not pinned.
@@ -302,9 +303,13 @@ export function Experience() {
   }, [distance, last])
 
   return (
-    <section ref={section} id="experience" style={{ '--pin': `${pinLength}px` } as CSSProperties} className="relative rounded-t-[2rem] border-t border-leaf/30 bg-[linear-gradient(#0f2a1a,#0b1a11_40rem)] px-5 py-20 shadow-[0_-24px_60px_rgb(0_0_0/.45)] sm:px-8 lg:rounded-t-[2.5rem] motion-safe:lg:h-[calc(200svh+var(--pin))] motion-safe:lg:py-0">
+    <>
+    {/* Link target and start marker. It stays put, unlike the section, which is sticky on small screens so Projects slides over it. */}
+    <div ref={start} id="experience" />
+    <section ref={section} style={{ '--pin': `${pinLength}px` } as CSSProperties} className="relative max-lg:sticky max-lg:top-[min(0px,calc(100svh-var(--panel-height)))] rounded-t-[2rem] border-t border-leaf/30 bg-[linear-gradient(#0f2a1a,#0b1a11_40rem)] px-5 py-20 shadow-[0_-24px_60px_rgb(0_0_0/.45)] sm:px-8 lg:rounded-t-[2.5rem] motion-safe:max-lg:pt-0 motion-safe:lg:h-[calc(200svh+var(--pin))] motion-safe:lg:py-0">
       <div className="motion-safe:lg:sticky motion-safe:lg:top-0 motion-safe:lg:flex motion-safe:lg:h-svh motion-safe:lg:flex-col motion-safe:lg:pt-16 motion-safe:lg:pb-8">
-        <motion.div aria-hidden="true" style={reduced ? undefined : { scale: wordScale, opacity: entering }} className="pointer-events-none -mx-5 flex h-[45svh] items-center justify-center text-[17vw] leading-none font-bold tracking-[-0.075em] text-leaf/10 uppercase select-none will-change-transform sm:-mx-8 motion-safe:lg:absolute motion-safe:lg:inset-0 motion-safe:lg:mx-0 motion-safe:lg:h-auto">
+        {/* On small screens the word fills the first screen and stays there while the heading and cards scroll up over it. */}
+        <motion.div aria-hidden="true" style={reduced ? undefined : { scale: wordScale, opacity: entering }} className="pointer-events-none -mx-5 flex h-[45svh] motion-safe:max-lg:sticky motion-safe:max-lg:top-0 motion-safe:max-lg:h-svh items-center justify-center text-[17vw] leading-none font-bold tracking-[-0.075em] text-leaf/10 uppercase select-none will-change-transform sm:-mx-8 motion-safe:lg:absolute motion-safe:lg:inset-0 motion-safe:lg:mx-0 motion-safe:lg:h-auto">
           Experience
         </motion.div>
         <div className={`${shell} relative flex min-h-0 flex-1 flex-col motion-safe:lg:border-b motion-safe:lg:border-leaf/15 motion-safe:lg:pb-5`}>
@@ -328,6 +333,7 @@ export function Experience() {
         </div>
       </div>
     </section>
+    </>
   )
 }
 
@@ -387,8 +393,11 @@ export function Projects() {
     <>
     {/* Link target. It stays put, unlike the sticky panel. Pulled up one screen on desktop, so the panel slides over the pinned Experience section. */}
     <div id="projects" className="-mt-8 motion-safe:lg:mt-[-100svh]" />
-    <section ref={panel} className={`${stickyPanel} z-10 rounded-t-[2rem] border-t border-leaf/30 bg-[linear-gradient(#0f2a1a,#060907_40rem)] px-5 pt-20 pb-20 sm:px-8 lg:rounded-t-[2.5rem] lg:pt-36 lg:pb-28`}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-12 overflow-hidden text-center text-[17vw] leading-none font-bold tracking-[-0.075em] text-leaf/10 uppercase select-none lg:top-16">Projects</div>
+    <section ref={panel} className={`${stickyPanel} z-10 rounded-t-[2rem] border-t border-leaf/30 bg-[linear-gradient(#0f2a1a,#060907_40rem)] px-5 pt-20 pb-20 max-lg:pb-[45svh] motion-safe:max-lg:pt-[100svh] sm:px-8 lg:rounded-t-[2.5rem] lg:pt-36 lg:pb-28`}>
+      {/* On small screens the word fills the first screen, holds while the heading rises over it, then scrolls away before the long project list. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-12 motion-safe:max-lg:top-0 motion-safe:max-lg:h-[200svh] lg:top-16">
+        <div className="overflow-hidden text-center text-[17vw] leading-none font-bold tracking-[-0.075em] text-leaf/10 uppercase select-none motion-safe:max-lg:sticky motion-safe:max-lg:top-0 motion-safe:max-lg:flex motion-safe:max-lg:h-svh motion-safe:max-lg:items-center motion-safe:max-lg:justify-center">Projects</div>
+      </div>
       <div className={`${shell} relative`}>
         <div className="border-b border-leaf/15 pb-6">
           <p className="font-mono text-xs tracking-widest text-mist uppercase">Things I have made</p>
@@ -398,7 +407,7 @@ export function Projects() {
           {shown.map((project, i) => (
             <Fragment key={project.id}>
               {i > 0 && (
-                <div aria-hidden="true" className="flex items-center gap-4 py-14 font-mono text-xs tracking-widest text-mist uppercase before:h-px before:flex-1 before:bg-leaf/15 after:h-px after:flex-1 after:bg-leaf/15 lg:py-28">
+                <div aria-hidden="true" className="flex items-center gap-4 py-14 max-lg:pt-[30svh] font-mono text-xs tracking-widest text-mist uppercase before:h-px before:flex-1 before:bg-leaf/15 after:h-px after:flex-1 after:bg-leaf/15 lg:py-28">
                   Next project / {i + 1} of {shown.length}
                 </div>
               )}
