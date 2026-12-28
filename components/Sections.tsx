@@ -1,26 +1,26 @@
 'use client'
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { easeOut, motion, useMotionValue, useMotionValueEvent, transform, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { AnimatePresence, easeOut, motion, useMotionValue, useMotionValueEvent, transform, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { useLenis } from 'lenis/react'
 import { ArrowUpRight, Mail, Send } from 'lucide-react'
-import { experience, profile, projects } from '@/data/portfolio'
+import { experience, profile, systems } from '@/data/portfolio'
 import type { ExperienceItem, Project } from '@/types'
 import { FloatingCode } from './FloatingCode'
 import { LocalTime } from './LocalTime'
 import { Reveal } from './motion'
 import { ProjectGallery } from './ProjectGallery'
+import { WebsitesGrid } from './Websites'
 
 const shell = 'mx-auto w-full max-w-[1240px]'
 
 // *word* marks a highlighted word.
 const statement = 'I build *modern* *interfaces* through code, design, and continuous learning, connecting technology with *real* *user* *needs.*'.split(' ')
 
-// Reveal timing in seconds: words one by one, then the tools row. Scrolling is held until both are done.
+// Reveal timing in seconds: words one by one, then the tools row.
 const wordStagger = 0.07
 const revealDuration = 0.7
 const toolsDelay = statement.length * wordStagger + 0.3
-const holdTime = toolsDelay + revealDuration
 
 const wordVariants = { hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0 } }
 
@@ -47,51 +47,16 @@ export function About() {
   const { scrollY } = useScroll()
   const curve = useTransform(scrollY, [0, 680], [0.65, 1.5])
 
-  const lenis = useLenis()
-  const wasCovered = useRef(false)
-  const followingLink = useRef(false)
-  const releaseTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-
   const checkCovered = () => {
     const el = section.current
     if (!el) return
     const { top } = el.getBoundingClientRect()
     // 120px: the curve rises about that far above the section at the screen edges,
     // so from here on the dark background fills the whole viewport.
-    const isCovered = top <= 120
-    if (isCovered === wasCovered.current) return
-    wasCovered.current = isCovered
-    setCovered(isCovered)
-
-    // Hold only when the visitor scrolls in from above, not on a menu link or a jump past the section.
-    const jumpedPast = top < -window.innerHeight * 0.6
-    if (!isCovered || !lenis || reduced || followingLink.current || jumpedPast) return
-    lenis.stop()
-    lenis.scrollTo(el, { force: true, duration: 0.8 })
-    clearTimeout(releaseTimer.current)
-    releaseTimer.current = setTimeout(() => lenis.start(), holdTime * 1000)
+    setCovered(top <= 120)
   }
   useMotionValueEvent(scrollY, 'change', checkCovered)
   useEffect(checkCovered, [])
-
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => { if ((e.target as Element).closest('a')) followingLink.current = true }
-    const onManualScroll = () => { followingLink.current = false }
-    window.addEventListener('click', onClick, true)
-    window.addEventListener('wheel', onManualScroll, { passive: true })
-    window.addEventListener('touchmove', onManualScroll, { passive: true })
-    return () => {
-      window.removeEventListener('click', onClick, true)
-      window.removeEventListener('wheel', onManualScroll)
-      window.removeEventListener('touchmove', onManualScroll)
-    }
-  }, [])
-
-  // Never leave the page locked if this section unmounts mid-reveal.
-  useEffect(() => () => {
-    clearTimeout(releaseTimer.current)
-    lenis?.start()
-  }, [lenis])
 
   const state = covered ? 'shown' : 'hidden'
   const duration = reduced ? 0 : revealDuration
@@ -387,8 +352,12 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
   )
 }
 
+const projectTypes = ['Project Website', 'Project System'] as const
+
 export function Projects() {
-  const shown = projects.slice(0, 5)
+  const shown = systems.slice(0, 5)
+  const [type, setType] = useState<(typeof projectTypes)[number]>('Project Website')
+  const reduced = useReducedMotion()
   const panel = useStickyPanel()
 
   return (
@@ -396,17 +365,31 @@ export function Projects() {
     {/* Link target. It stays put, unlike the sticky panel. Pulled up one screen on desktop, so the panel slides over the pinned Experience section. */}
     <div id="projects" className="-mt-8 motion-safe:lg:mt-[-100svh]" />
     <section ref={panel} className={`${stickyPanel} z-10 rounded-t-[2rem] border-t border-leaf/30 bg-[linear-gradient(#0f2a1a,#060907_40rem)] px-5 pt-20 pb-20 max-lg:pb-[45svh] motion-safe:max-lg:pt-[100svh] sm:px-8 lg:rounded-t-[2.5rem] lg:pt-36 lg:pb-28`}>
+      {/* One screen high and sticky, so the symbols drift at the same pace as in the other sections, however tall this one gets. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="sticky top-0 h-svh"><FloatingCode /></div>
+      </div>
       {/* On small screens the word fills the first screen, holds while the heading rises over it, then scrolls away before the long project list. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-12 motion-safe:max-lg:top-0 motion-safe:max-lg:h-[200svh] lg:top-16">
         <div className="overflow-hidden text-center text-[17vw] leading-none font-bold tracking-[-0.075em] text-leaf/10 uppercase select-none motion-safe:max-lg:sticky motion-safe:max-lg:top-0 motion-safe:max-lg:flex motion-safe:max-lg:h-svh motion-safe:max-lg:items-center motion-safe:max-lg:justify-center">Projects</div>
       </div>
       <div className={`${shell} relative`}>
-        <div className="border-b border-leaf/15 pb-6">
-          <p className="font-mono text-xs tracking-widest text-mist uppercase">Things I have made</p>
-          <h2 className="mt-2 text-3xl leading-none font-semibold tracking-tight text-white uppercase">Selected college projects</h2>
+        <div className="flex flex-col gap-7 border-b border-leaf/15 pb-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="font-mono text-xs tracking-widest text-mist uppercase">Things I have made</p>
+            <h2 className="mt-2 text-3xl leading-none font-semibold tracking-tight text-white uppercase">Selected projects</h2>
+          </div>
+          <div role="group" aria-label="Project type" className="relative grid grid-cols-2 rounded-full border border-leaf/25 bg-ink/70 p-1 sm:w-[26rem]">
+            <span aria-hidden="true" className={`absolute inset-y-1 left-1 w-[calc(50%-.25rem)] rounded-full bg-leaf transition-[translate] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${type === 'Project System' ? 'translate-x-full' : ''}`} />
+            {projectTypes.map((name) => (
+              <button key={name} type="button" aria-pressed={type === name} onClick={() => setType(name)} className="relative min-h-11 rounded-full px-2 text-sm font-semibold whitespace-nowrap text-zinc-200 transition-colors duration-300 hover:text-leaf aria-pressed:text-ink sm:text-base">{name}</button>
+            ))}
+          </div>
         </div>
-        <div className="mt-12 lg:mt-24">
-          {shown.map((project, i) => (
+        <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={type} initial={{ opacity: 0, y: reduced ? 0 : 24 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }} exit={{ opacity: 0, transition: { duration: 0.15 } }} className={type === 'Project System' ? 'mt-12 lg:mt-24' : 'mt-8 lg:mt-12'}>
+          {type === 'Project Website' && <WebsitesGrid heading="h3" />}
+          {type === 'Project System' && shown.map((project, i) => (
             <Fragment key={project.id}>
               {i > 0 && (
                 <div aria-hidden="true" className="flex items-center gap-4 py-14 max-lg:pt-[30svh] font-mono text-xs tracking-widest text-mist uppercase before:h-px before:flex-1 before:bg-leaf/15 after:h-px after:flex-1 after:bg-leaf/15 lg:py-28">
@@ -416,7 +399,8 @@ export function Projects() {
               <ProjectRow project={project} index={i} />
             </Fragment>
           ))}
-        </div>
+        </motion.div>
+        </AnimatePresence>
         <a href="/projects" className="mx-auto mt-16 block w-fit btn-fill rounded-full bg-leaf px-8 py-3.5 text-ink lg:mt-24">
           <span className="font-mono text-sm font-semibold tracking-wider uppercase">View all projects</span>
         </a>

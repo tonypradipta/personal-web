@@ -48,6 +48,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .marquee-track:hover { animation-play-state: paused; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+/* Website cards on touch screens: no cursor to hover with, so the screenshot scrolls down and back up by itself while it is on screen. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) { .auto-scroll { animation: auto-scroll 20s ease-in-out infinite alternate; } }
+@keyframes auto-scroll { 0%, 6% { translate: 0 0; } 94%, 100% { translate: 0 calc(-100% + 100cqh); } }
 .float-code { position: absolute; top: 100%; opacity: 0; white-space: nowrap; animation: float-code linear infinite; }
 @keyframes float-code { 15%, 75% { opacity: .28; } to { opacity: 0; transform: translateY(calc(-100cqh - 100%)) rotate(25deg); } }
 @media (prefers-reduced-motion: reduce) { .float-code { animation: none; } }

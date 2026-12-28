@@ -13,7 +13,7 @@ export default function ProjectsPage() {
           <div className="relative">
             <p className="font-mono text-xs tracking-widest text-mist uppercase">Project index / {String(projects.length).padStart(2, '0')}</p>
             <h1 className="mt-6 text-[clamp(3.5rem,10vw,8.5rem)] leading-[.95] font-semibold tracking-[-0.07em] [word-spacing:.08em] text-white">All projects.</h1>
-            <p className="mt-6 max-w-2xl leading-7 text-mist sm:text-lg sm:leading-8">Websites and interfaces I have designed and built, all in one place.</p>
+            <p className="mt-6 max-w-2xl leading-7 text-mist sm:text-lg sm:leading-8">Systems and websites I have designed and built, all in one place.</p>
           </div>
         </header>
 

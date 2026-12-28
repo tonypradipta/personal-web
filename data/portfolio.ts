@@ -15,10 +15,10 @@ export const profile: Profile = {
   ],
 }
 
-// All projects, in display order. The id is the page address: /projects/<id>. image is the card cover; views are the slides. summary is the short list on the homepage; highlights are the full points on the project's own page. The homepage shows the first 5, the /projects page shows every one and filters by category.
+// Project systems, in display order. The id is the page address: /projects/<id>. image is the card cover; views are the slides. summary is the short list on the homepage; highlights are the full points on the project's own page. The homepage shows the first 5, the /projects page shows every one.
 // Any field left out shows a placeholder.
 // Example: { id: '1', title: 'My App', category: 'Front-End', role: 'Front-End Developer', description: '...', highlights: ['...', '...'], tech: ['React'], image: '/my-app.png', url: 'https://...' }
-export const projects: Project[] = [
+export const systems: Project[] = [
   {
     id: 'simari-thb',
     title: 'Risk Management System',
@@ -176,6 +176,95 @@ export const projects: Project[] = [
     ],
   },
 ]
+
+// Project websites, in display order. url is the live demo. fullPage is a tall screenshot of the whole page that scrolls when a visitor hovers the card.
+export const websites: Project[] = [
+  {
+    id: 'solara-roastery',
+    title: 'Solara Roastery',
+    category: 'Landing Page',
+    role: 'Front-End Developer',
+    description: 'A landing page concept for a specialty coffee roastery in Bali. It follows the coffee from the farm to the cup, then leads visitors to the partnership plans and a contact form.',
+    summary: ['Scroll animations from farm to cup', 'Light and dark mode', 'Partnership plans for cafes and offices', 'Contact form that opens WhatsApp'],
+    highlights: [
+      'Text and photos animate as visitors scroll, and the roasting process plays out step by step in a pinned section.',
+      'Visitors can switch between light and dark mode, and the site remembers a dark choice.',
+      'The pricing section switches between plans for cafes and offices.',
+      'The contact form prepares the message in WhatsApp, ready for the visitor to send.',
+      'Visitors who prefer less motion see the page without the scroll animations.',
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'Lenis'],
+    image: '/projects/solara-roastery.webp',
+    fullPage: '/projects/solara-roastery-full.webp',
+    url: 'https://solara-roastery.vercel.app/',
+    views: [
+      { image: '/projects/solara-roastery.webp', caption: 'Opening' },
+      { image: '/projects/solara-roastery-2.webp', caption: 'Services' },
+      { image: '/projects/solara-roastery-3.webp', caption: 'Coffee origins' },
+      { image: '/projects/solara-roastery-4.webp', caption: 'Gallery' },
+      { image: '/projects/solara-roastery-5.webp', caption: 'Partnership plans' },
+      { image: '/projects/solara-roastery-6.webp', caption: 'Contact' },
+    ],
+  },
+  {
+    id: 'pitch-one-arena',
+    title: 'PitchOne Arena',
+    category: 'Landing Page',
+    role: 'Front-End Developer',
+    description: 'A landing page concept for a mini soccer venue in Denpasar, built with sample data. Visitors compare two pitches, pick a free time, see the cost per player, and book through WhatsApp.',
+    summary: ['Schedule with open and booked times', 'Cost per player worked out live', 'Booking through WhatsApp', 'Light and dark mode'],
+    highlights: [
+      'Visitors pick a date, a pitch, and a start time, and booked times are crossed out.',
+      'Changing the number of players updates the cost per person right away, next to the total price and deposit.',
+      'The booking and contact forms prepare the message in WhatsApp, ready for the visitor to send.',
+      'Isometric drawings of the pitch change with the chosen pitch, time, and number of players.',
+      'A pinned section walks through the three booking steps, and the photo gallery slides sideways as visitors scroll.',
+      'Visitors can switch between light and dark mode, and the site remembers the choice.',
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'Lenis'],
+    image: '/projects/pitch-one-arena.webp',
+    fullPage: '/projects/pitch-one-arena-full.webp',
+    url: 'https://pitch-one-arena.vercel.app/',
+    views: [
+      { image: '/projects/pitch-one-arena.webp', caption: 'Opening' },
+      { image: '/projects/pitch-one-arena-2.webp', caption: 'About the venue' },
+      { image: '/projects/pitch-one-arena-3.webp', caption: 'Pitches' },
+      { image: '/projects/pitch-one-arena-4.webp', caption: 'Schedule and prices' },
+      { image: '/projects/pitch-one-arena-5.webp', caption: 'Packages' },
+      { image: '/projects/pitch-one-arena-6.webp', caption: 'Booking form' },
+    ],
+  },
+  {
+    id: 'aruna-drive',
+    title: 'Aruna Drive',
+    category: 'Landing Page',
+    role: 'Front-End Developer',
+    description: 'A landing page concept for a car rental in Bali, built with sample data. Visitors compare six cars, work out the rental cost, and book through WhatsApp.',
+    summary: ['Six cars with seats, luggage, and prices', 'Cost calculator by car and number of days', 'Self-drive or with a driver', 'Booking through WhatsApp'],
+    highlights: [
+      'Each car shows its seats, luggage space, transmission, fuel, and price, so visitors can compare them quickly.',
+      'The cost calculator updates the total as visitors change the car, the service, or the number of days.',
+      'The calculator result and the booking form both prepare the message in WhatsApp, ready for the visitor to send.',
+      'Popular places in Bali are listed with their distance from the airport.',
+      'A pinned section walks through the four booking steps, from the first chat to getting the key.',
+      'Visitors who prefer less motion see the page without the scroll animations.',
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'Lenis'],
+    image: '/projects/aruna-drive.webp',
+    fullPage: '/projects/aruna-drive-full.webp',
+    url: 'https://aruna-drive.vercel.app/',
+    views: [
+      { image: '/projects/aruna-drive.webp', caption: 'Opening' },
+      { image: '/projects/aruna-drive-2.webp', caption: 'Cars' },
+      { image: '/projects/aruna-drive-3.webp', caption: 'Rental options' },
+      { image: '/projects/aruna-drive-4.webp', caption: 'Cost calculator' },
+      { image: '/projects/aruna-drive-5.webp', caption: 'Destinations' },
+      { image: '/projects/aruna-drive-6.webp', caption: 'Booking form' },
+    ],
+  },
+]
+
+export const projects: Project[] = [...websites, ...systems]
 
 // Add image: '/file.jpg' to an item to replace its photo placeholder.
 export const experience: ExperienceItem[] = [

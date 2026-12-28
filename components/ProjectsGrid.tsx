@@ -2,13 +2,15 @@
 
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { projects } from '@/data/portfolio'
+import { projects, systems, websites } from '@/data/portfolio'
 import type { Project } from '@/types'
 import { Reveal } from './motion'
 import { Placeholder } from './Sections'
+import { WebsiteCard, WebsitesGrid } from './Websites'
 
-// A category shows up as a filter once at least one project uses it.
-const filters: (NonNullable<Project['category']> | 'All projects')[] = ['All projects', 'Full-Stack', 'Front-End', 'UI/UX']
+const lists = { 'All projects': projects, 'Project Website': websites, 'Project System': systems }
+type Filter = keyof typeof lists
+const filters = Object.keys(lists) as Filter[]
 const twoDigits = (value: number) => String(value).padStart(2, '0')
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -37,9 +39,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export function ProjectsGrid() {
-  const [filter, setFilter] = useState(filters[0])
-  const matching = (name: typeof filter) => projects.filter((project) => name === 'All projects' || project.category === name)
-  const shown = matching(filter)
+  const [filter, setFilter] = useState<Filter>('All projects')
+  const shown = lists[filter]
 
   return (
     <section aria-label="Project list">
@@ -47,9 +48,9 @@ export function ProjectsGrid() {
         <div>
           <p id="filter-label">Filter by type</p>
           <div role="group" aria-labelledby="filter-label" className="mt-4 flex flex-wrap gap-2">
-            {filters.filter((name) => name === 'All projects' || matching(name).length > 0).map((name) => (
+            {filters.map((name) => (
               <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)} className="min-h-11 rounded-full border border-leaf/25 px-5 text-zinc-200 uppercase transition-colors hover:border-leaf hover:text-leaf aria-pressed:border-cream aria-pressed:bg-cream aria-pressed:text-ink">
-                {name}<span className="ml-2">{twoDigits(matching(name).length)}</span>
+                {name}<span className="ml-2">{twoDigits(lists[name].length)}</span>
               </button>
             ))}
           </div>
@@ -57,13 +58,13 @@ export function ProjectsGrid() {
         <p aria-live="polite">Showing {twoDigits(shown.length)} {shown.length === 1 ? 'project' : 'projects'}</p>
       </div>
 
-      <div className="grid gap-x-10 gap-y-14 py-12 md:grid-cols-2 lg:gap-y-20 lg:py-16">
+      {filter === 'Project Website' ? <div className="py-12 lg:py-16"><WebsitesGrid /></div> : <div className="grid gap-x-10 gap-y-14 py-12 md:grid-cols-2 lg:gap-y-20 lg:py-16">
         {shown.map((project, i) => (
           <Reveal key={project.id} delay={(i % 2) * 0.12} className="relative">
-            <ProjectCard project={project} index={projects.indexOf(project)} />
+            {websites.includes(project) ? <WebsiteCard website={project} /> : <ProjectCard project={project} index={projects.indexOf(project)} />}
           </Reveal>
         ))}
-      </div>
+      </div>}
     </section>
   )
 }

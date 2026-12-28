@@ -45,8 +45,8 @@ export default async function ProjectPage({ params }: Props) {
               <h1 className="mt-5 text-[clamp(2.8rem,5.4vw,5.6rem)] leading-[.98] font-semibold tracking-[-0.055em] text-balance text-white">{title}</h1>
               <p className="mt-6 max-w-3xl leading-7 text-mist sm:text-lg sm:leading-8">{project.description ?? 'Project details coming soon.'}</p>
               {project.url && (
-                <a href={project.url} className="btn-fill mt-8 inline-flex items-center gap-2 rounded-full bg-leaf px-7 py-3.5 text-ink">
-                  <span className="font-mono text-sm font-semibold tracking-wider uppercase">Visit website</span><ArrowUpRight size={18} aria-hidden="true" />
+                <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn-fill mt-8 inline-flex items-center gap-2 rounded-full bg-leaf px-7 py-3.5 text-ink">
+                  <span className="font-mono text-sm font-semibold tracking-wider uppercase">Live demo<span className="sr-only"> (opens in a new tab)</span></span><ArrowUpRight size={18} aria-hidden="true" />
                 </a>
               )}
             </div>
