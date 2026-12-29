@@ -262,6 +262,34 @@ export const websites: Project[] = [
       { image: '/projects/aruna-drive-6.webp', caption: 'Booking form' },
     ],
   },
+  {
+    id: 'retrofocus-digicam',
+    title: 'Retrofocus Digicam',
+    category: 'Landing Page',
+    role: 'Front-End Developer',
+    description: 'A landing page for a digital camera rental in Denpasar, Bali. Visitors turn each camera around in 3D, look at real photos taken with it, and book through WhatsApp.',
+    summary: ['3D cameras that visitors can rotate', 'Photo gallery with a filter for each camera', 'Booking through WhatsApp', 'Scroll animations'],
+    highlights: [
+      'Visitors drag the 3D cameras to see them from every side.',
+      'Each camera card shows its main specs and links to photos taken with that camera.',
+      'The gallery can be filtered by camera, and a click opens a photo at full size.',
+      'Booking from a camera card opens WhatsApp with the camera name already in the message.',
+      'A step-by-step section explains the rental, from choosing a camera to returning it.',
+      'Visitors who prefer less motion see the page without the scroll animations.',
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'GSAP', 'Lenis'],
+    image: '/projects/retrofocus-digicam.webp',
+    fullPage: '/projects/retrofocus-digicam-full.webp',
+    url: 'https://retrofocus-digicam.vercel.app/',
+    views: [
+      { image: '/projects/retrofocus-digicam.webp', caption: 'Opening' },
+      { image: '/projects/retrofocus-digicam-2.webp', caption: 'Cameras' },
+      { image: '/projects/retrofocus-digicam-3.webp', caption: 'How to book' },
+      { image: '/projects/retrofocus-digicam-4.webp', caption: 'Photo gallery' },
+      { image: '/projects/retrofocus-digicam-5.webp', caption: 'Outdoor and indoor' },
+      { image: '/projects/retrofocus-digicam-6.webp', caption: 'Booking' },
+    ],
+  },
 ]
 
 export const projects: Project[] = [...websites, ...systems]

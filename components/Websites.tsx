@@ -7,8 +7,6 @@ import { websites } from '@/data/portfolio'
 import type { Project } from '@/types'
 import { Reveal } from './motion'
 
-const frame = 'overflow-hidden rounded-xl border border-leaf/15 bg-ink transition-colors duration-500'
-
 function BrowserBar({ address }: { address: string }) {
   return (
     <div className="flex h-10 items-center gap-3 border-b border-leaf/15 bg-moss px-4">
@@ -21,14 +19,14 @@ function BrowserBar({ address }: { address: string }) {
 }
 
 // The whole card opens the live demo. The details link sits above that layer.
-export function WebsiteCard({ website, featured = false, heading: Heading = 'h2' }: { website: Project; featured?: boolean; heading?: 'h2' | 'h3' }) {
+export function WebsiteCard({ website, heading: Heading = 'h2' }: { website: Project; heading?: 'h2' | 'h3' }) {
   const title = website.title ?? 'Untitled website'
   const screenshot = website.fullPage ?? website.image
   const view = useRef<HTMLDivElement>(null)
   const inView = useInView(view, { amount: 0.4 })
   return (
-    <article className={`group relative flex h-full flex-col gap-6 rounded-3xl border border-leaf/15 bg-moss/70 p-3 transition-colors duration-500 hover:border-leaf/60 sm:p-4 ${featured ? 'lg:grid lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-8' : ''}`}>
-      <div className={`${frame} self-start max-lg:w-full ${featured ? '' : 'w-full'}`}>
+    <article className="group relative flex h-full flex-col gap-6 rounded-3xl border border-leaf/15 bg-moss/70 p-3 transition-colors duration-500 hover:border-leaf/60 sm:p-4">
+      <div className="overflow-hidden rounded-xl border border-leaf/15 bg-ink">
         <BrowserBar address={website.url ? new URL(website.url).host : title} />
         {/* cqh is the height of this window, so the screenshot stops exactly at the bottom of the page. */}
         <div ref={view} className="aspect-[16/10] overflow-hidden [container-type:size]">
@@ -37,13 +35,8 @@ export function WebsiteCard({ website, featured = false, heading: Heading = 'h2'
       </div>
       <div className="flex flex-1 flex-col px-2 pb-3 sm:px-3 lg:py-3">
         {website.category && <p className="font-mono text-xs tracking-widest text-leaf uppercase">{website.category}</p>}
-        <Heading className={`mt-2 leading-tight font-bold tracking-[-0.04em] text-white ${featured ? 'text-[clamp(1.75rem,2.8vw,2.5rem)]' : 'text-2xl sm:text-3xl'}`}>{title}</Heading>
+        <Heading className="mt-2 text-2xl leading-tight font-bold tracking-[-0.04em] text-white sm:text-3xl">{title}</Heading>
         <p className="mt-3 leading-7 text-mist">{website.description}</p>
-        {featured && website.summary && (
-          <ul className="mt-5 text-zinc-200">
-            {website.summary.map((point) => <li key={point} className="border-t border-leaf/15 py-2.5 leading-6">{point}</li>)}
-          </ul>
-        )}
         {website.tech && (
           <ul aria-label="Technology" className="mt-4 flex flex-wrap gap-1.5">
             {website.tech.map((tech) => <li key={tech} className="rounded-full border border-leaf/25 px-3 py-1 text-xs font-semibold text-zinc-200">{tech}</li>)}
@@ -67,13 +60,12 @@ export function WebsiteCard({ website, featured = false, heading: Heading = 'h2'
   )
 }
 
-// The first website is large, the rest sit two by two.
 export function WebsitesGrid({ heading }: { heading?: 'h2' | 'h3' }) {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
       {websites.map((website, i) => (
-        <Reveal key={website.id} className={i ? '' : 'md:col-span-2'}>
-          <WebsiteCard website={website} featured={!i} heading={heading} />
+        <Reveal key={website.id} delay={(i % 2) * 0.12}>
+          <WebsiteCard website={website} heading={heading} />
         </Reveal>
       ))}
     </div>
