@@ -36,7 +36,8 @@ export function WebsiteCard({ website, heading: Heading = 'h2' }: { website: Pro
       <div className="flex flex-1 flex-col px-2 pb-3 sm:px-3 lg:py-3">
         {website.category && <p className="font-mono text-xs tracking-widest text-leaf uppercase">{website.category}</p>}
         <Heading className="mt-2 text-2xl leading-tight font-bold tracking-[-0.04em] text-white sm:text-3xl">{title}</Heading>
-        <p className="mt-3 leading-7 text-mist">{website.description}</p>
+        {/* Only the first sentence: the cards are narrow, and the details page has the full text. */}
+        <p className="mt-3 leading-7 text-mist">{website.description?.split(/(?<=\.)\s/)[0]}</p>
         {website.tech && (
           <ul aria-label="Technology" className="mt-4 flex flex-wrap gap-1.5">
             {website.tech.map((tech) => <li key={tech} className="rounded-full border border-leaf/25 px-3 py-1 text-xs font-semibold text-zinc-200">{tech}</li>)}
@@ -62,9 +63,9 @@ export function WebsiteCard({ website, heading: Heading = 'h2' }: { website: Pro
 
 export function WebsitesGrid({ heading }: { heading?: 'h2' | 'h3' }) {
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {websites.map((website, i) => (
-        <Reveal key={website.id} delay={(i % 2) * 0.12}>
+        <Reveal key={website.id} delay={(i % 3) * 0.12}>
           <WebsiteCard website={website} heading={heading} />
         </Reveal>
       ))}
